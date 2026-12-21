@@ -262,8 +262,9 @@ Feature: The /planets route for The Star Wars API at swapi.dev
     Only GET requests are supported
     * method <method>
 
-    # Expect a status code of 405 (Method Not Allowed)
-    * status 405
+    # Expect a status code of 403 (Forbidden)
+    # Note: The API previously returned 405 (Method Not Allowed) for these methods.
+    * status 403
 
     Examples:
       | method |

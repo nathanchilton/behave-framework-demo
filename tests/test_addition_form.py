@@ -10,13 +10,6 @@ onclick="setTimeout(() => displayvalue.textContent = +sum1.value + +sum2.value, 
 >Get Total</button></form><span id="displayvalue"></span>
 """
 
-USE_URL = """import os
-from pages.addition_form_playwright import EasyAdditionForm
-
-EasyAdditionForm.URL = os.environ["FORM_URL"]
-"""
-
-
 class SlowPage(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
@@ -39,7 +32,7 @@ class DelayedResultTests(unittest.TestCase):
                     " and click the 'Get Total' button\n"
                     "    And I click the 'Get Total' button\n"
                     f"    Then {step}\n",
-                    env={"FORM_URL": url},
-                    extra_steps=USE_URL,
+                    "-D",
+                    f"form_url={url}",
                 )
                 self.assertEqual(run.returncode, 0, run.stdout + run.stderr)

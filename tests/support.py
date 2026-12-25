@@ -24,7 +24,7 @@ def serve(handler):
         server.server_close()
 
 
-def run_behave(feature, *args, env=None, extra_steps=""):
+def run_behave(feature, *args, env=None):
     """Run `feature` (Gherkin text) using the project's own hooks and steps."""
     with tempfile.TemporaryDirectory() as tmp:
         project = Path(tmp)
@@ -34,8 +34,6 @@ def run_behave(feature, *args, env=None, extra_steps=""):
         for name in ("behave.ini", "index.html"):
             shutil.copy(ROOT / name, project / name)
         (project / "features" / "temp.feature").write_text(feature)
-        if extra_steps:
-            (project / "features" / "steps" / "temp_steps.py").write_text(extra_steps)
         return subprocess.run(
             [sys.executable, "-m", "behave", "--no-color", *args],
             cwd=project,

@@ -83,6 +83,13 @@ In the course of writing these example tests, I found two defects in [The Star W
 behave -t @karate-style -t ~@found-defect
 ```
 
+### Continuous integration
+
+`.github/workflows/tests.yml` runs on pushes to `master`, on pull requests and on demand:
+
+- `test` runs the framework's own tests and the `@ui` scenarios. It needs no outside service beyond installing dependencies.
+- `star-wars-api` runs the API scenarios against [swapi.dev](https://swapi.dev/), except those tagged `@found-defect`. It depends on a public service, so its failure does not fail the workflow; check its result separately.
+
 ## Background
 
 Originally developed in 2019, this project stemmed from the author's experience in test automation with Ruby, particularly using Cucumber with SitePrism. With a preference for Gherkin syntax, the author sought to explore similar capabilities in Python. Behave was chosen due to its similarity to Cucumber. While no direct equivalent of SitePrism was found for Python, the author crafted a basic page object model after researching various approaches and articles.
@@ -93,7 +100,7 @@ Originally developed in 2019, this project stemmed from the author's experience 
 - Simple page object model for organizing tests
 - Utilizes Playwright for browser automation
 - Supports [Karate](https://github.com/karatelabs/karate)-style syntax for API testing (early proof of concept)
-- Includes two sample scenarios for testing a basic web form hosted at [https://www.nathanchilton.com/webform/addition_form.html](https://www.nathanchilton.com/webform/addition_form.html)
+- Includes two sample scenarios for testing a basic web form, [`index.html`](index.html), which is served locally while they run
 
 ## Getting Started
 
@@ -187,6 +194,12 @@ Originally developed in 2019, this project stemmed from the author's experience 
 
     ```bash
     behave -t @ui -D browser=firefox
+    ```
+
+- To run the form scenarios against a deployed copy of the page instead of the local one:
+
+    ```bash
+    behave -t @ui -D form_url=https://www.nathanchilton.com/webform/addition_form.html
     ```
 
 - To execute the tests of the framework itself:

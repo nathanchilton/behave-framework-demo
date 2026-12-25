@@ -15,8 +15,6 @@ class EasyAdditionForm:
         self.context = context
         self.page = context.page
 
-    URL = "https://www.nathanchilton.com/webform/addition_form.html"
-
     # locators
     INPUT_A = "#sum1"
     INPUT_B = "#sum2"
@@ -24,7 +22,7 @@ class EasyAdditionForm:
     DISPLAY_VALUE = "span#displayvalue"
 
     def load(self):
-        self.page.goto(self.URL)
+        self.page.goto(self.context.form_url)
 
     def set_input_a(self, phrase):
         self.page.locator(self.INPUT_A).fill(phrase)

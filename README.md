@@ -22,6 +22,8 @@ After following the instructions in the [Installation](#installation) section of
 behave -t @karate-style
 ```
 
+Requests give up if the server sends nothing for 30 seconds. Change that with `request_timeout` (in seconds) in `behave.ini`, or with `behave -D request_timeout=5`.
+
 ### Example of a Karate-style scenario
 
 Scenarios like this can be written and modified, without the need to write any new code:

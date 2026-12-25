@@ -50,31 +50,19 @@ def step_impl(context, method_name):
     headers = getattr(context, "request_headers", {"Content-Type": "application/json"})
     cookies = getattr(context, "request_cookies", "")
 
-    match method_name.upper():
-        case "GET":
-            context.response = requests.get(context.request_url, headers=headers)
-        case "POST":
-            context.response = requests.post(
-                context.request_url,
-                headers=headers,
-                cookies=cookies,
-                data=data,
-                allow_redirects=False,
-            )
-        case "PUT":
-            context.response = requests.put(
-                context.request_url, headers=headers, data=data
-            )
-        case "PATCH":
-            context.response = requests.patch(
-                context.request_url, headers=headers, data=data
-            )
-        case "DELETE":
-            context.response = requests.delete(
-                context.request_url, headers=headers, data=data
-            )
-        case _:
-            raise (f"A method of {method_name} is not supported.")
+    method = method_name.upper()
+    if method not in ("GET", "POST", "PUT", "PATCH", "DELETE"):
+        raise ValueError(f"A method of {method_name} is not supported.")
+
+    timeout = context.config.userdata.getfloat("request_timeout", 30)
+    options = {"headers": headers, "timeout": timeout}
+    if method != "GET":
+        options["data"] = data
+    if method == "POST":
+        options["cookies"] = cookies
+        options["allow_redirects"] = False
+
+    context.response = requests.request(method, context.request_url, **options)
 
 
 @step("status {status_code}")

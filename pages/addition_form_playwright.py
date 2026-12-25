@@ -35,8 +35,9 @@ class EasyAdditionForm:
     def get_total(self):
         self.page.locator(self.BUTTON_GET_TOTAL).click()
 
-    def result(self):
-        return self.page.locator(self.DISPLAY_VALUE).text_content()
+    def expect_result(self, expected):
+        # retries until the text matches or Playwright's timeout expires
+        expect(self.page.locator(self.DISPLAY_VALUE)).to_have_text(expected)
 
 
 addition_form = EasyAdditionForm.get_instance()

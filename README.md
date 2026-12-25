@@ -175,6 +175,24 @@ Originally developed in 2019, this project stemmed from the author's experience 
     behave -t @karate-style -t ~@found-defect
     ```
 
+- Only `@ui` scenarios start a browser, and it runs headless (no window). To watch it:
+
+    ```bash
+    behave -t @ui -D headless=false
+    ```
+
+- To use another browser, set `browser` to `chromium` (the default), `firefox` or `webkit`, either in `behave.ini` or on the command line. (`chrome` also means Playwright's Chromium.)
+
+    ```bash
+    behave -t @ui -D browser=firefox
+    ```
+
+- To execute the tests of the framework itself:
+
+    ```bash
+    python -m unittest
+    ```
+
 - To execute tests in parallel:
 
     ```bash

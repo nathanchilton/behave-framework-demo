@@ -37,11 +37,9 @@ def step_impl_complete_form(context):
 
 @then("I will see their sum")
 def step_impl(context):
-    print(addition_form.result())
-    assert addition_form.result() == "42"
+    addition_form.expect_result("42")
 
 
 @then('I will see their sum: "{expected_sum}"')
 def step_impl(context, expected_sum):
-    print(addition_form.result())
-    assert addition_form.result() == expected_sum
+    addition_form.expect_result(expected_sum)

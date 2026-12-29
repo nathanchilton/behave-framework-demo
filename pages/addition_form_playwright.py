@@ -15,8 +15,6 @@ class EasyAdditionForm:
         self.context = context
         self.page = context.page
 
-    URL = "https://www.nathanchilton.com/webform/addition_form.html"
-
     # locators
     INPUT_A = "#sum1"
     INPUT_B = "#sum2"
@@ -24,7 +22,7 @@ class EasyAdditionForm:
     DISPLAY_VALUE = "span#displayvalue"
 
     def load(self):
-        self.page.goto(self.URL)
+        self.page.goto(self.context.form_url)
 
     def set_input_a(self, phrase):
         self.page.locator(self.INPUT_A).fill(phrase)
@@ -35,8 +33,9 @@ class EasyAdditionForm:
     def get_total(self):
         self.page.locator(self.BUTTON_GET_TOTAL).click()
 
-    def result(self):
-        return self.page.locator(self.DISPLAY_VALUE).text_content()
+    def expect_result(self, expected):
+        # retries until the text matches or Playwright's timeout expires
+        expect(self.page.locator(self.DISPLAY_VALUE)).to_have_text(expected)
 
 
 addition_form = EasyAdditionForm.get_instance()
